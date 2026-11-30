@@ -1473,7 +1473,28 @@
         width: 100%;
       }
     }
+
+    /* Lenis smooth scroll + case studies */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .case-study { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: start; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 2.5rem; margin-bottom: 2rem; scroll-margin-top: 100px; }
+    .case-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; margin: 0.25rem 0 1.25rem; }
+    .case-meta strong { color: var(--text-secondary); font-weight: 600; }
+    .case-title { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .case-block { margin-top: 1.4rem; }
+    .case-block h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-light); margin-bottom: 0.5rem; }
+    .case-block p, .case-block li { color: var(--text-secondary); font-size: 0.98rem; }
+    .case-block ul { list-style: none; display: grid; gap: 0.4rem; }
+    .case-block li::before { content: "→ "; color: var(--accent-light); }
+    .case-actions { display: flex; gap: 0.75rem; margin-top: 1.75rem; flex-wrap: wrap; }
+    .case-gallery { display: grid; gap: 1rem; }
+    .case-gallery figure { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; background: var(--bg-surface); }
+    .case-gallery img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+    .case-gallery figcaption { padding: 0.6rem 0.9rem; font-size: 0.8rem; color: var(--text-muted); }
+    .case-gallery .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 900px) { .case-study { grid-template-columns: 1fr; padding: 1.5rem; } .case-gallery .pair { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css" />
 </head>
 <body>
 
@@ -1495,6 +1516,7 @@
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#case-studies" class="nav-link">Case Studies</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
 
@@ -1556,16 +1578,12 @@
 
           <div class="hero-stats">
             <div class="stat-item">
-              <div class="stat-value">Live<span>+</span></div>
-              <div class="stat-label">Websites Shipped</div>
+              <div class="stat-value">3<span>+</span></div>
+              <div class="stat-label">Live Stores Shipped</div>
             </div>
             <div class="stat-item">
               <div class="stat-value">FCAI<span>.</span></div>
               <div class="stat-label">Benha University</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-value">100<span>%</span></div>
-              <div class="stat-label">Responsive & Modern</div>
             </div>
           </div>
         </div>
@@ -1702,6 +1720,7 @@
             </div>
 
             <div class="project-footer">
+              <a href="#case-artigianato" class="btn btn-outline-ruby btn-sm">Case Study</a>
               <a href="https://artigianato-by-salma.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                 View Live
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1735,6 +1754,7 @@
             </div>
 
             <div class="project-footer">
+              <a href="#case-nova" class="btn btn-outline-ruby btn-sm">Case Study</a>
               <a href="https://nova-by-nada.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                 View Live
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1750,7 +1770,7 @@
         <!-- Project 3: La Rose -->
         <div class="project-card featured-card fade-up delay-300">
           <div class="project-media">
-                        <img src="shot-larose.png" alt="La Rose homepage screenshot" loading="lazy" />
+                        <img src="case/larose-hero.webp" alt="La Rose homepage screenshot" loading="lazy" />
           </div>
 
           <div class="project-body">
@@ -1768,6 +1788,7 @@
             </div>
 
             <div class="project-footer">
+              <a href="#case-larose" class="btn btn-outline-ruby btn-sm">Case Study</a>
               <a href="https://la-rose-ashy.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                 View Live
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1783,13 +1804,97 @@
     </div>
   </section>
 
+  <!-- CASE STUDIES -->
+  <section id="case-studies">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-badge">03 // Case Studies</span>
+        <h2 class="section-title">Behind The <span class="text-gradient">Work</span></h2>
+        <p class="section-subtitle">Three live stores for Egyptian brands, from the brief to what shipped.</p>
+      </div>
+
+      <article class="case-study fade-up" id="case-artigianato">
+        <div>
+          <span class="project-category">E-Commerce &amp; Luxury Fashion</span>
+          <h3 class="case-title">Artigianato By Salma</h3>
+          <div class="case-meta"><span><strong>Type:</strong> Online store</span><span><strong>Role:</strong> Design &amp; development</span><span><strong>Languages:</strong> English / Arabic</span></div>
+          <div class="case-block"><h4>The brief</h4><p>A Cairo atelier selling handmade beaded bags needed a storefront that feels as luxurious as the pieces, works in Arabic and English, and sends bespoke orders to WhatsApp.</p></div>
+          <div class="case-block"><h4>What I built</h4><ul>
+            <li>Editorial hero with a full-bleed photo and a calm, high-end type scale</li>
+            <li>English / Arabic switch built into the header</li>
+            <li>Catalog with New Arrival and Bestseller labels, prices, wishlist and bag</li>
+            <li>Bespoke and bridal inquiries through a WhatsApp concierge banner</li>
+          </ul></div>
+          <div class="project-tags" style="margin-top:1.4rem"><span class="project-tag">Next.js</span><span class="project-tag">Tailwind CSS</span><span class="project-tag">Bilingual</span><span class="project-tag">Vercel</span></div>
+          <div class="case-actions"><a href="https://artigianato-by-salma.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Live</a></div>
+        </div>
+        <div class="case-gallery">
+          <figure><img src="case/art-hero.webp" alt="Artigianato By Salma hero" loading="lazy" /><figcaption>Hero: editorial photo, clear headline, two actions</figcaption></figure>
+          <div class="pair">
+            <figure><img src="case/art-arrivals.webp" alt="Artigianato new arrivals" loading="lazy" /><figcaption>New arrivals</figcaption></figure>
+            <figure><img src="case/art-bestsellers.webp" alt="Artigianato catalog" loading="lazy" /><figcaption>Catalog and prices</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-study fade-up" id="case-nova">
+        <div>
+          <span class="project-category">E-Commerce &amp; Fashion</span>
+          <h3 class="case-title">Nova By Nada</h3>
+          <div class="case-meta"><span><strong>Type:</strong> Online store + admin</span><span><strong>Role:</strong> Design &amp; development</span><span><strong>Catalog:</strong> Owner-managed</span></div>
+          <div class="case-block"><h4>The brief</h4><p>Nova sells gold-plated jewelry and watches through Instagram DMs. Customers had to wait for a reply just to see prices. The brand needed one link that shows the whole collection.</p></div>
+          <div class="case-block"><h4>What I built</h4><ul>
+            <li>Gold-on-dark-marble product photography, restyled and served as light webp files</li>
+            <li>A scroll-driven 3D ring section that rotates as you scroll</li>
+            <li>Shop, categories, search, wishlist, bag and a light / dark switch</li>
+            <li>Admin panel so the owner adds products and changes prices from her phone, backed by Supabase</li>
+          </ul></div>
+          <div class="project-tags" style="margin-top:1.4rem"><span class="project-tag">Next.js</span><span class="project-tag">Supabase</span><span class="project-tag">Tailwind CSS</span><span class="project-tag">Admin Panel</span></div>
+          <div class="case-actions"><a href="https://nova-by-nada.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Live</a></div>
+        </div>
+        <div class="case-gallery">
+          <figure><img src="case/nova-hero.webp" alt="Nova By Nada hero" loading="lazy" /><figcaption>Hero: gold on dark marble, one clear call to action</figcaption></figure>
+          <div class="pair">
+            <figure><img src="case/nova-3d.webp" alt="Nova 3D ring scroll section" loading="lazy" /><figcaption>Scroll-driven 3D ring</figcaption></figure>
+            <figure><img src="case/nova-collection.webp" alt="Nova collection grid" loading="lazy" /><figcaption>The collection, prices in EGP</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-study fade-up" id="case-larose">
+        <div>
+          <span class="project-category">E-Commerce &amp; Luxury Jewelry</span>
+          <h3 class="case-title">La Rose</h3>
+          <div class="case-meta"><span><strong>Type:</strong> Online store + admin</span><span><strong>Role:</strong> Design &amp; development</span><span><strong>Languages:</strong> English / Arabic</span></div>
+          <div class="case-block"><h4>The brief</h4><p>La Rose is a fine jewelry brand that lived on Instagram. It needed a storefront with the same quiet, gold-on-dark look as its photos, where customers can browse, pick and order in Egyptian pounds.</p></div>
+          <div class="case-block"><h4>What I built</h4><ul>
+            <li>Atelier hero with a slow gold backdrop and a clear "explore the collection" action</li>
+            <li>An editorial gallery that scrolls sideways through the brand's best pieces</li>
+            <li>Five collections: necklaces, earrings, rings, watches and complete sets</li>
+            <li>English / Arabic switch, light and dark modes, WhatsApp contact and a bag</li>
+            <li>Admin panel to manage products, backed by Supabase</li>
+          </ul></div>
+          <div class="project-tags" style="margin-top:1.4rem"><span class="project-tag">Next.js</span><span class="project-tag">Supabase</span><span class="project-tag">Tailwind CSS</span><span class="project-tag">Bilingual</span></div>
+          <div class="case-actions"><a href="https://la-rose-ashy.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Live</a></div>
+        </div>
+        <div class="case-gallery">
+          <figure><img src="case/larose-hero.webp" alt="La Rose hero" loading="lazy" /><figcaption>Hero: atelier collection, gold on dark</figcaption></figure>
+          <div class="pair">
+            <figure><img src="case/larose-gallery.webp" alt="La Rose editorial gallery" loading="lazy" /><figcaption>Editorial gallery</figcaption></figure>
+            <figure><img src="case/larose-collections.webp" alt="La Rose collections grid" loading="lazy" /><figcaption>The five collections</figcaption></figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- =============================================================
        5. CONTACT SECTION
   ============================================================== -->
   <section id="contact">
     <div class="container">
       <div class="fade-up">
-        <span class="section-badge">03 // Get In Touch</span>
+        <span class="section-badge">04 // Get In Touch</span>
         <h2 class="section-title">Let's Build Something <span class="text-gradient">Extraordinary</span></h2>
         <p class="section-subtitle">Have a project in mind, an opportunity to discuss, or just want to say hi? I'm always open to connecting.</p>
       </div>
@@ -1922,6 +2027,26 @@
   <!-- =============================================================
        JAVASCRIPT
   ============================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script>
+    // Lenis smooth scrolling
+    (function () {
+      if (typeof Lenis === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+      window.lenis = lenis;
+      function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const id = a.getAttribute('href');
+          const el = id.length > 1 && document.querySelector(id);
+          if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -80 }); }
+        });
+      });
+      const b = document.getElementById('backToTopBtn');
+      if (b) b.addEventListener('click', e => { e.stopImmediatePropagation(); lenis.scrollTo(0); }, true);
+    })();
+  </script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // 1. Current Year in Footer
